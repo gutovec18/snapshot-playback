@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snapshot playback demo</title>
+    <meta name="description" content="Compare raw server snapshots with smoothed playback under network jitter and packet loss." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Snapshot playback</h1>
+      <p class="intro">
+        One player walks at a constant speed on a simulated server. Both lower lanes receive the
+        same snapshots over the same bad connection. Evenly spaced dots mean smooth movement.
+      </p>
+
+      <section class="lanes" aria-label="Comparison">
+        <div class="lane">
+          <h2>Server</h2>
+          <canvas data-lane="server" role="img" aria-label="Player moving smoothly on the server"></canvas>
+        </div>
+        <div class="lane">
+          <h2>Newest snapshot</h2>
+          <p class="stat"><output id="raw-uneven">0%</output> uneven frames</p>
+          <canvas data-lane="raw" role="img" aria-label="Player drawn at the newest snapshot"></canvas>
+        </div>
+        <div class="lane">
+          <h2>Playback clock</h2>
+          <p class="stat">
+            <output id="clock-uneven">0%</output> uneven frames, drawn
+            <output id="clock-delay">0 ms</output> in the past
+          </p>
+          <canvas data-lane="clock" role="img" aria-label="Player drawn with the playback clock"></canvas>
+        </div>
+      </section>
+
+      <form class="controls">
+        <label>
+          <span>Jitter <output id="jitter-value"></output></span>
+          <input id="jitter" type="range" min="0" max="120" step="5" value="40" />
+        </label>
+        <label>
+          <span>Packet loss <output id="loss-value"></output></span>
+          <input id="loss" type="range" min="0" max="15" step="1" value="2" />
+        </label>
+        <label>
+          <span>Snapshots per second <output id="rate-value"></output></span>
+          <input id="rate" type="range" min="10" max="60" step="10" value="20" />
+        </label>
+        <button id="spike" type="button">Add a 400 ms lag spike</button>
+      </form>
+
+      <p class="note">
+        A frame counts as uneven when the player moves more than 10% faster or slower than real
+        time, measured over the last five seconds. Raw snapshots are almost always uneven, because
+        the screen refreshes more often than they arrive.
+      </p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "snapshot-playback",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Smooth playback of server snapshots for multiplayer games, taken from Dead Sector.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build demo --outDir ../dist --emptyOutDir --base ./",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.10"
+  }
+}
