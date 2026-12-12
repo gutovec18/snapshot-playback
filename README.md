@@ -2,6 +2,8 @@
 
 Smooth movement for remote players in multiplayer games, even when the connection isn't smooth. It comes from [Dead Sector](https://playdeadsector.com), my multiplayer browser shooter, and has no runtime dependencies. I built it with Claude Code: I directed the work, playtested it in the live game and kept fixing what felt wrong.
 
+**[Try the demo](https://gutovec18.github.io/snapshot-playback/)**
+
 ## The problem
 
 A game server sends snapshots of where everyone is at a steady rate, but they don't arrive that way. Some come late, some come in bunches. If you draw each player at the newest snapshot, they stutter and jump.
@@ -50,9 +52,9 @@ requestAnimationFrame(frame);
 
 Snapshots must be passed in order. Over WebSockets they already are.
 
-## Run the demo
+## Run the demo locally
 
-You need Node.js 22.12 or newer.
+The demo is also [online](https://gutovec18.github.io/snapshot-playback/). To run it yourself, you need Node.js 22.12 or newer.
 
 ```bash
 npm install
